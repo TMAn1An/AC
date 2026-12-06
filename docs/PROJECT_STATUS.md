@@ -27,12 +27,12 @@ Dropped from the earlier five-app plan: the admin mobile app, and separate techn
 - **No cash for technicians.** Service customers pay NEW online (bKash, Nagad, card). Technicians never collect money. Shop orders keep cash on delivery through the courier. In the prototype this is `AC.config.TECH_CASH = false` in `prototype/shared/data.js`, so cash can be turned on later.
 - **Client provides all accounts.** NEW opens and pays for the payment gateway, SMS service, Google Play and App Store accounts, server and domain. We only connect them.
 - **Products are entered by NEW staff**, not by us. We train them.
+- **Vendor products are included** (Dec 6): vendors sell their own products, NEW approves them, commission on sales, as in the prototype and `CLAUDE.md`.
 - **Design is approved.** No design revision rounds promised.
 - **Not promised:** free bug-fix period after launch, speed or quality guarantees (removed from the feature list on request).
 
 ## Open questions
 
-- **Vendor product listings.** `CLAUDE.md` records that the client earlier confirmed a multi-vendor marketplace (vendors sell their own products, admin approves). The new feature list does not mention it. Decide with the client whether it is in this deal before building.
 - **Stack.** Not decided (see below).
 - **Maps.** `CLAUDE.md` says no Google APIs (OpenStreetMap). With live tracking gone, the technician only needs a "directions" link to the phone's map app.
 
@@ -62,4 +62,4 @@ Supabase's paid plan has a monthly fee (check the current price) which the clien
 1. Read this file, then `CLAUDE.md`, then `docs/client/FEATURES.md`.
 2. Run the prototype: `./scripts/serve.sh`, then open `http://localhost:8080/`. The Partner app sign-in is `prototype/partner/index.html`.
 3. Tests: `node scripts/smoke.mjs` (needs the server running and Playwright).
-4. Next prototype tasks: remove the live map from customer tracking and the technician trip (status steps and a directions button instead), then settle the vendor-products question.
+4. Next prototype tasks: remove the live map from customer tracking and the technician trip (status steps and a directions button instead), then start the production build.

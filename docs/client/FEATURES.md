@@ -22,7 +22,7 @@ One app where customers shop and book AC services, published on Google Play and 
 | Rate | Rate the technician privately, visible only to NEW |
 | Manage bookings | Reschedule or cancel a booking, and see past bookings |
 | Warranty and reminders | See the repair warranty, and get a reminder when the AC is due for servicing |
-| Shop | Browse and search products, filter, see options and stock, add to cart, use coupons and the first purchase discount, add AC installation at checkout |
+| Shop | Browse and search products from NEW and its vendors (each shows who sells it), filter, see options and stock, add to cart, use coupons and the first purchase discount, add AC installation at checkout |
 | Orders | Pay online or cash on delivery, track the order and courier, download the invoice |
 | Account | Profile, saved addresses, wishlist, order and booking history |
 | Support | Chat with NEW, with instant answers to common questions |
@@ -56,7 +56,9 @@ One app for both roles. The phone number decides the role at sign in. A vendor w
 | Assign | Assign a job to one of their technicians, or take it themselves |
 | Team | Add technicians with identity verification, and mark them available or not |
 | Work as technician | Switch to technician mode to do jobs personally |
-| Earnings | See jobs done, commission and the payout statement from NEW |
+| Products | Sell their own products in the NEW shop: add and edit products with photos, price and stock, and mark a product unavailable. A new product goes live after NEW approves it |
+| Vendor name | Change the shop name once, then later changes go to NEW for approval |
+| Earnings | See jobs done, products sold, NEW's commission on jobs and sales, and the payout statement from NEW |
 
 **Technician features**
 
@@ -85,15 +87,15 @@ A private web panel where NEW staff run services, the shop and partners from any
 | Job control | Approve extra work, follow each job step, add helpers to a job |
 | Messages | One inbox for customer chats |
 | Services | Services, AC types and prices |
-| Shop | Products, categories, options, stock and photos, bulk upload from Excel |
+| Shop | Products, categories, options, stock and photos, bulk upload from Excel. Approve, decline or remove vendor products |
 | Orders | Order status, courier and tracking number, invoices, cancellations and returns |
 | Offers | Coupons, first purchase discount, installation discount, banners |
 | Users | Customer list with booking and order history, block a customer |
 | Technicians | Add and verify technicians, see ratings and job history |
-| Vendors | Add vendors, set commission, see their teams and jobs |
+| Vendors | Add vendors (service and seller-only), set commission on jobs and product sales, see their teams, jobs and sales, approve name changes |
 | Payments | Every payment with method and status |
 | Payouts | Technician withdrawals and vendor payouts, courier cash-on-delivery money |
-| Reports | Earnings by day, month, service and product, download as Excel |
+| Reports | Earnings by day, month, service, product and vendor, including commission, download as Excel |
 | Reviews | Private customer ratings of technicians |
 | Staff | Staff accounts with roles and permissions, and a history of who changed what |
 | Settings | Business details, delivery charges, payment and SMS settings |
