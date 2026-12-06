@@ -71,21 +71,20 @@ html, body { height: auto; } body { overflow-x: hidden; }
 </style>
 </head>
 <body>
-<header class="nav"><div class="w"><div class="logo"><span class="mk" id="mk"></span>NEW</div><nav><a href="#demo">Live demo</a><a href="customer/index.html">Customer web</a><a href="admin/index.html">Admin web</a><a href="#flow">Dispatch flow</a><a href="#videos">Videos</a><a href="#sprint">Design sprint</a><a href="#system">Plan</a><a href="costs.html">Costs</a><a href="#run">Run locally</a></nav><span id="themectl" class="themectl"></span></div></header>
+<header class="nav"><div class="w"><div class="logo"><span class="mk" id="mk"></span>NEW</div><nav><a href="#demo">Live demo</a><a href="customer/index.html">Customer web</a><a href="partner/index.html">Partner app</a><a href="admin/index.html">Admin panel</a><a href="#flow">Dispatch flow</a><a href="#videos">Videos</a><a href="#sprint">Design sprint</a><a href="#system">Plan</a><a href="costs.html">Costs</a><a href="#run">Run locally</a></nav><span id="themectl" class="themectl"></span></div></header>
 
 <section class="w hero">
   <div>
-    <span class="eyebrow">Design prototype . v0.1</span>
+    <span class="eyebrow">Design prototype . v0.3</span>
     <h1>Cooling, serviced and delivered.</h1>
-    <p class="lead">One platform that sells air conditioners, bags and local cosmetics, and dispatches the nearest technician in minutes. Five connected apps share one live system, so every action shows up everywhere at once.</p>
+    <p class="lead">One platform that sells air conditioners, bags and local cosmetics, and dispatches the nearest technician in minutes. A customer website and app, one Partner app for vendors and technicians, and an admin panel share one live system, so every action shows up everywhere at once.</p>
     <div class="row" style="margin-top:26px;gap:12px"><a class="btn btn-p btn-lg" href="#demo">Try the live demo</a><a class="btn btn-s btn-lg" href="#sprint">Read the design sprint</a></div>
   </div>
   <div class="roles">
-    <button class="role" data-view="customer"><span class="ico" data-i="user"></span><span><b>Customer app</b><span class="s">Shop, book a service, track the technician live.</span></span></button>
-    <button class="role" data-view="technician"><span class="ico" data-i="wrench"></span><span><b>Technician app</b><span class="s">Accept jobs, navigate, request extra work, collect payment.</span></span></button>
-    <button class="role" data-view="vendor"><span class="ico" data-i="store"></span><span><b>Vendor app</b><span class="s">Receive forwarded jobs, assign your own technicians, see earnings.</span></span></button>
-    <button class="role" data-view="adminapp"><span class="ico" data-i="bell"></span><span><b>Admin app</b><span class="s">Dispatch, approve extra work and answer customers on the go.</span></span></button>
-    <button class="role" data-view="admin"><span class="ico" data-i="dash"></span><span><b>Admin web app</b><span class="s">Catalog, orders, finance and settings on a desktop.</span></span></button>
+    <button class="role" data-view="customer"><span class="ico" data-i="user"></span><span><b>Customer website and app</b><span class="s">Shop, book a service, pay online, follow the job step by step. Android, iPhone and web.</span></span></button>
+    <button class="role" data-view="technician"><span class="ico" data-i="wrench"></span><span><b>Partner app: technician</b><span class="s">Accept jobs, get directions, request extra work, finish with the code. No cash: customers pay NEW.</span></span></button>
+    <button class="role" data-view="vendor"><span class="ico" data-i="store"></span><span><b>Partner app: vendor</b><span class="s">Same app. Get forwarded jobs, add and assign technicians, or take the job yourself.</span></span></button>
+    <button class="role" data-view="admin"><span class="ico" data-i="dash"></span><span><b>Admin panel</b><span class="s">Dispatch, catalog, orders, payments and settings in the browser.</span></span></button>
   </div>
 </section>
 
@@ -94,10 +93,10 @@ html, body { height: auto; } body { overflow-x: hidden; }
   <p class="intro">These are the real prototype apps, not images. Book a service as the customer and watch the request arrive in the admin panel, move to a technician and come back to the customer as live updates.</p>
   <div class="demo">
     <div>
-      <div class="bar"><div class="seg" id="views"><button data-view="all" class="on">Together</button><button data-view="admin">Admin web</button><button data-view="adminapp">Admin app</button><button data-view="vendor">Vendor</button><button data-view="technician">Technician</button><button data-view="customer">Customer</button></div>
+      <div class="bar"><div class="seg" id="views"><button data-view="all" class="on">Together</button><button data-view="admin">Admin panel</button><button data-view="vendor">Partner: vendor</button><button data-view="technician">Partner: technician</button><button data-view="customer">Customer</button></div>
         <span style="flex:1"></span><button class="btn btn-s btn-sm" id="quick"></button><button class="btn btn-s btn-sm" id="auto"></button><button class="btn btn-g btn-sm" id="reset"></button></div>
       <div class="stagebox" id="stage"></div>
-      <p class="muted" style="font-size:13px;margin-top:12px">Tip: on a phone or narrow window, pick one app at a time. Each app also opens full screen. The customer app is also a responsive website on a wide window (<a class="link" href="customer/index.html" target="_blank" rel="noopener">Customer web</a>): <a class="link" href="customer/index.html" target="_blank" rel="noopener">Customer</a> <a class="link" href="technician/index.html" target="_blank" rel="noopener">Technician</a> <a class="link" href="vendor/index.html" target="_blank" rel="noopener">Vendor</a> <a class="link" href="admin-app/index.html" target="_blank" rel="noopener">Admin app</a> <a class="link" href="admin/index.html" target="_blank" rel="noopener">Admin web</a></p>
+      <p class="muted" style="font-size:13px;margin-top:12px">Tip: on a phone or narrow window, pick one app at a time. Each app also opens full screen. The customer app is also a responsive website on a wide window (<a class="link" href="customer/index.html" target="_blank" rel="noopener">Customer web</a>): <a class="link" href="customer/index.html" target="_blank" rel="noopener">Customer</a> <a class="link" href="partner/index.html" target="_blank" rel="noopener">Partner app sign-in</a> <a class="link" href="admin/index.html" target="_blank" rel="noopener">Admin panel</a></p>
     </div>
     <aside class="guide"><div class="row between wrap"><div><h3>Guided demo</h3><p class="muted" style="font-size:13px;margin-top:4px">Follows the live state. The highlighted step is what to do next.</p></div></div><div class="steps" id="steps"></div>
       <div class="note" style="display:flex;gap:10px;padding:12px;border-radius:12px;background:var(--info-l);color:#1F2270;font-size:13px"><span data-i="info"></span><span>No real payments, maps or messages are used. Payments show a demo gateway.</span></div></aside>
@@ -142,15 +141,13 @@ html, body { height: auto; } body { overflow-x: hidden; }
   <span class="eyebrow">Build plan</span><h2>One Flutter codebase family, one realtime backend</h2>
   <p class="intro">The prototypes are static HTML so they can be reviewed anywhere. The product build follows the decisions below. The full production plan covers scope, rules, Android specifics, quality gates, phases and risks.</p><p style="margin-top:14px"><a class="btn btn-p" href="plan.html">Read the production plan</a></p>
   <div class="panel card" style="margin-top:24px"><table class="stack-t">
-    <tr><td>Customer app</td><td>Flutter, Android first. Shop, service booking, live tracking, orders, support chat.</td></tr>
-    <tr><td>Technician app</td><td>Flutter, Android. Job offers, trip with foreground location service, extra work, completion, cash.</td></tr>
-    <tr><td>Vendor app</td><td>Flutter, Android. Forwarded jobs, assign own technicians, team, earnings and settlement.</td></tr>
-    <tr><td>Admin app</td><td>Flutter, Android phone and tablet. Dispatch, approvals, inbox, live map, collections on the go.</td></tr>
-    <tr><td>Admin web app</td><td>Flutter Web. Catalog, orders, finance, settings, user management.</td></tr>
+    <tr><td>Customer website and app</td><td>Website plus app for Android and iPhone. Shop, service booking, online payment, job status, orders, support chat.</td></tr>
+    <tr><td>Partner app</td><td>One app for Android and iPhone. Sign in as a vendor or a technician. Vendors add technicians, assign jobs and can work jobs themselves. Technicians get offers, directions, extra work and completion. No cash collection.</td></tr>
+    <tr><td>Admin panel</td><td>Web. Dispatch, catalog, orders, payments, settings, user management.</td></tr>
     <tr><td>Architecture</td><td>MVVM: views and ChangeNotifier view models, repositories and services, optional use cases. One workspace, shared core packages.</td></tr>
     <tr><td>Backend</td><td>PostgreSQL with PostGIS for nearest-technician queries, row level security per role, realtime channels for status and location.</td></tr>
     <tr><td>Maps</td><td>OpenStreetMap tiles through flutter_map. No Google APIs. Location shared only while a job is on the way.</td></tr>
-    <tr><td>Payments</td><td>Cash on delivery first. SSLCommerz (bKash, Nagad, cards) behind a gateway interface with webhook confirmation.</td></tr>
+    <tr><td>Payments</td><td>Service customers pay NEW online: bKash, Nagad and cards behind a gateway interface with webhook confirmation. Technicians never collect cash. Shop orders also allow cash on delivery through the courier.</td></tr>
     <tr><td>Delivery and contact</td><td>Third-party couriers with tracking id. Technician contact by call or WhatsApp. Customer to admin by in-app chat.</td></tr>
   </table></div>
   <a class="panel card" href="costs.html" style="display:flex;gap:16px;align-items:center;margin-top:24px;padding:18px 20px"><span class="ico" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--green-l);color:var(--green-d);flex:none"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><span style="flex:1"><b style="font-size:16px;display:block">Costs and payment methods</b><span class="muted" style="font-size:14px">What is not in the development price, the monthly running costs, a calculator, and how bKash, Nagad and cards compare.</span></span><span class="btn btn-s btn-sm">Open</span></a>
@@ -184,12 +181,12 @@ html, body { height: auto; } body { overflow-x: hidden; }
 
   /* Stage */
   const stage = $('#stage'); let view = 'all', mounted = {};
-  const AW = 1140, AH = 760, PW = 410, PH = 820, CAP = { admin: 'Admin web app . Desktop', adminapp: 'Admin app . Android', vendor: 'Vendor app . Android', customer: 'Customer app . Android', technician: 'Technician app . Android' };
+  const AW = 1140, AH = 760, PW = 410, PH = 820, CAP = { admin: 'Admin panel . Web', vendor: 'Partner app . Vendor . Android and iPhone', customer: 'Customer app . Android and iPhone', technician: 'Partner app . Technician . Android and iPhone' };
   const isWeb = k => k === 'admin';
   function mk(kind) {
     const w = document.createElement('div'); w.className = 'dev'; const sc = document.createElement('div'); sc.className = 'scaler'; w.appendChild(sc);
-    if (isWeb(kind)) sc.innerHTML = '<div class="browser"><div class="chrome"><i></i><i></i><i></i><span>admin.new.app</span></div><iframe title="Admin web app" src="admin/index.html"></iframe></div>';
-    else sc.innerHTML = '<div class="phone"><iframe title="' + CAP[kind] + '" src="' + { adminapp: 'admin-app', vendor: 'vendor', customer: 'customer', technician: 'technician' }[kind] + '/index.html"></iframe></div>';
+    if (isWeb(kind)) sc.innerHTML = '<div class="browser"><div class="chrome"><i></i><i></i><i></i><span>admin.new.app</span></div><iframe title="Admin panel" src="admin/index.html"></iframe></div>';
+    else sc.innerHTML = '<div class="phone"><iframe title="' + CAP[kind] + '" src="' + { vendor: 'vendor', customer: 'customer', technician: 'technician' }[kind] + '/index.html"></iframe></div>';
     const cap = document.createElement('div'); cap.className = 'dev-cap'; cap.textContent = CAP[kind]; w.appendChild(cap); w._sc = sc; return w;
   }
   const dims = k => isWeb(k) ? [AW, AH] : [PW - 20, PH - 20];
@@ -200,7 +197,7 @@ html, body { height: auto; } body { overflow-x: hidden; }
   }
   function layout() {
     const W = stage.clientWidth - (innerWidth < 640 ? 16 : 48); stage.innerHTML = ''; stage.style.flexDirection = 'column'; stage.style.alignItems = 'stretch'; stage.style.gap = '20px'; stage.style.height = 'auto'; stage.style.paddingBottom = '24px';
-    if (view === 'all') { stage.appendChild(row(['admin'], W, 24)); stage.appendChild(row(['adminapp', 'vendor', 'technician', 'customer'], W, 20)); }
+    if (view === 'all') { stage.appendChild(row(['admin'], W, 24)); stage.appendChild(row(['vendor', 'technician', 'customer'], W, 20)); }
     else stage.appendChild(row([view], W, 24));
   }
   function setView(v) { view = v; document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.view === v)); layout(); }
@@ -216,7 +213,7 @@ html, body { height: auto; } body { overflow-x: hidden; }
   $('#reset').onclick = () => S.act.reset();
 
   /* Guided steps follow live state */
-  const STEPS = [['Customer', 'Book a service', 'Pick a service, confirm. A phone OTP (demo code 4829) blocks fake orders.'], ['Admin', 'Dispatch the request', 'Assign the nearest technician, or forward to a vendor. Reassign if no reply.'], ['Vendor', 'Vendor assigns (if forwarded)', 'Vendor app: assign one of your own technicians.'], ['Technician', 'Accept and drive', 'Accept, start the trip, follow the live directions.'], ['Customer', 'Watch live tracking', 'ETA and the technician move on the map.'], ['Technician', 'Do the work', 'Arrive, start work. Extra work: pick a priced item, the customer decides.'], ['Technician', 'Finish with the code', 'Enter the code shown in the customer app. Admin can override and it is logged.'], ['Customer', 'Pay and review', 'Pay, then rate. Reviews are visible to admin only.'], ['Technician', 'Deposit cash, get paid', 'Wallet: deposit cash, admin accepts, cash goes to zero. Withdraw incentive.']];
+  const STEPS = [['Customer', 'Book a service', 'Pick a service, confirm. A phone OTP (demo code 4829) blocks fake orders.'], ['Admin', 'Dispatch the request', 'Assign the nearest technician, or forward to a vendor. Reassign if no reply.'], ['Vendor', 'Vendor assigns (if forwarded)', 'Partner app: assign one of your technicians, or take the job yourself.'], ['Technician', 'Accept and drive', 'Accept, start the trip, follow the live directions.'], ['Customer', 'Watch live tracking', 'ETA and the technician move on the map.'], ['Technician', 'Do the work', 'Arrive, start work. Extra work: pick a priced item, the customer decides.'], ['Technician', 'Finish with the code', 'Enter the code shown in the customer app. Admin can override and it is logged.'], ['Customer', 'Pay online and review', 'Pay NEW with bKash, Nagad or card, then rate. Reviews are visible to admin only.'], ['Technician', 'Get paid', 'No cash to handle. Incentive lands in the wallet once the customer pays. Withdraw to bKash or Nagad.']];
   function stepIdx() {
     const J = mine(), a = J.find(S.isActive); if (!a) { const d = J[0]; if (d && d.status === 'completed' && !d.rating && d.createdAt > Date.now() - 36e5) return 7; return J.some(j => j.createdAt > Date.now() - 36e5 && j.status === 'completed') ? 8 : 0; }
     return { requested: 1, forwarded: 2, assigned: 3, accepted: 3, ontheway: 4, arrived: 5, working: 6 }[a.status] || 0;

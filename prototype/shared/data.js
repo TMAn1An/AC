@@ -25,7 +25,8 @@ window.AC = window.AC || {};
     dhanmondi: { n: 'Dhanmondi', x: 355, y: 420 }, motijheel: { n: 'Motijheel', x: 650, y: 490 }, olddhaka: { n: 'Old Dhaka', x: 450, y: 548 }
   };
   /* Business rules live here so they can change without touching app code. */
-  AC.config = { MAX_HELPERS: 3, GOODS_COMMISSION: 0.08, VENDOR_NAME_CHANGES: 1, SERVICE_RADIUS: 160, OFFER_SECONDS: 60, VENDOR_MINUTES: 15, INSTALL_FEE: 1800, INSTALL_DISCOUNT: 0.2, INCENTIVE_RATE: 0.12, CONFIRM_DISCOUNT: 100, SERVICE_INTERVAL_DAYS: 180, WARRANTY_DAYS: 365 };
+  AC.config = { MAX_HELPERS: 3, GOODS_COMMISSION: 0.08, VENDOR_NAME_CHANGES: 1, SERVICE_RADIUS: 160, OFFER_SECONDS: 60, VENDOR_MINUTES: 15, INSTALL_FEE: 1800, INSTALL_DISCOUNT: 0.2, INCENTIVE_RATE: 0.12, CONFIRM_DISCOUNT: 100, SERVICE_INTERVAL_DAYS: 180, WARRANTY_DAYS: 365, TECH_CASH: false };
+  /* TECH_CASH false: technicians never collect money. Service customers pay NEW online (bKash, Nagad, card). Shop orders keep cash on delivery through the courier. Turn on later without a redesign. */
   AC.SERVICE_RADIUS = AC.config.SERVICE_RADIUS; // map units, about 4 km
 
   AC.services = [
@@ -83,7 +84,9 @@ window.AC = window.AC || {};
     { id: 'T6', name: 'Faruk Ahmed', vendor: 'V1', area: 'mohammadpur', x: 250, y: 350, phone: '01700-000206', rating: 4.4, jobs: 118 },
     { id: 'T7', name: 'Shohag Rana', vendor: 'V2', area: 'uttara', x: 740, y: 75, phone: '01700-000207', rating: 4.6, jobs: 96 },
     { id: 'T8', name: 'Nasir Uddin', vendor: 'V2', area: 'uttara', x: 690, y: 45, phone: '01700-000208', rating: 4.3, jobs: 71 },
-    { id: 'T9', name: 'Babul Mia', vendor: 'V3', area: 'motijheel', x: 670, y: 505, phone: '01700-000209', rating: 4.5, jobs: 133 }
+    { id: 'T9', name: 'Babul Mia', vendor: 'V3', area: 'motijheel', x: 670, y: 505, phone: '01700-000209', rating: 4.5, jobs: 133 },
+    /* Vendor owners who also work as technicians. Same phone, same Partner app, one tap to switch role. */
+    { id: 'T10', name: 'Mizanur Rahman', vendor: 'V1', owner: true, area: 'mirpur', x: 255, y: 185, phone: '01700-000311', rating: 4.8, jobs: 205 }
   ];
   AC.techById = Object.fromEntries(AC.techs.map(t => [t.id, t]));
 
@@ -123,6 +126,8 @@ window.AC = window.AC || {};
     const svg = p => '<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
     return id === 'card' ? '<span class="pm-mark pm-card" aria-hidden="true">' + svg('<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>') + '</span>' : '<span class="pm-mark pm-cash" aria-hidden="true">' + svg('<rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>') + '</span>';
   };
+  /* Payment options for service bookings: no cash while TECH_CASH is off. */
+  AC.svcPayMethods = () => AC.config.TECH_CASH ? AC.payMethods : AC.payMethods.filter(m => m.id !== 'cod');
   AC.payName = id => (AC.payMethods.find(m => m.id === id) || {}).name || id;
 
   /* Shop promo codes. rule: pct (percent) or flat, optional cap, min subtotal, first (first order only), cat (only for that category) */
@@ -157,7 +162,7 @@ window.AC = window.AC || {};
     { id: 'noanswer', k: ['not answer', 'no answer', 'not picking', 'not opening', 'phone off', 'not home', 'not here', 'gate', 'unreachable', 'switched off'], a: 'Call the customer twice, then send a message in the job chat. Wait up to ten minutes at the address. If there is still no answer, tap Talk to an agent and dispatch will decide whether to reschedule or cancel.' },
     { id: 'address', k: ['address', 'location', 'cannot find', 'cant find', 'lost', 'wrong pin', 'map', 'direction', 'route', 'landmark'], a: 'Open the job and follow the live directions on the map. If the pin looks wrong, call the customer from the job screen and ask for a landmark. Still stuck? Tell me the area name or tap Talk to an agent.' },
     { id: 'extra', k: ['extra', 'part', 'spare', 'price', 'cost', 'not in list', 'capacitor', 'gas'], a: 'For extra work tap Extra work and pick a priced item. If it is not on the list, choose Ask for a price and describe it. NEW or your vendor adds the price, and the customer decides. Do not start extra work before they approve.' },
-    { id: 'cash', k: ['cash', 'payment', 'paid', 'deposit', 'collect', 'money', 'balance', 'wallet'], a: 'Cash you collect stays in your wallet. Open Earnings and tap Deposit cash. Admin or your vendor accepts it, and only then does your cash balance go to zero.' },
+    { id: 'cash', k: ['cash', 'payment', 'paid', 'deposit', 'collect', 'money', 'balance', 'wallet'], a: 'You do not collect money. Customers pay NEW online with bKash, Nagad or card. If a customer offers cash, tell them to pay in the NEW app.' },
     { id: 'withdraw', k: ['withdraw', 'incentive', 'bonus', 'payout', 'commission'], a: 'Incentive can be withdrawn once your cash balance is zero. Open Earnings and tap Withdraw. Finance pays it to your bKash or Nagad.' },
     { id: 'code', k: ['code', 'otp', 'finish', 'complete', 'close job', 'cannot complete'], a: 'To finish a job, ask the customer for the 4 digit completion code in their NEW app. It is not an SMS. If they cannot find it, they open the booking in their app.' },
     { id: 'late', k: ['late', 'traffic', 'delay', 'stuck', 'jam', 'running behind'], a: 'Send the customer your new arrival time in the job chat. If you will be more than 30 minutes late, tap Talk to an agent so dispatch can warn them or reassign.' },

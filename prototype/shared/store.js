@@ -2,7 +2,7 @@
    BroadcastChannel + localStorage + postMessage relay, so an action in one app shows up in the others in real time.
    In the Flutter build this layer becomes the backend API + realtime channel (see docs/ARCHITECTURE.md). */
 (function () {
-  const KEY = 'shital.demo.v4', MIN = 60000, CHAT_OPEN = ['accepted', 'ontheway', 'arrived', 'working'], RESCHEDULE_OK = ['requested', 'forwarded', 'assigned', 'accepted'];
+  const KEY = 'shital.demo.v5', MIN = 60000, CHAT_OPEN = ['accepted', 'ontheway', 'arrived', 'working'], RESCHEDULE_OK = ['requested', 'forwarded', 'assigned', 'accepted'];
   let S = null; const subs = [];
 
   /* ---------- Geometry ---------- */
@@ -88,6 +88,7 @@
       const s = AC.svcById[o.svc], c = AC.custById[o.cust];
       const j = Object.assign({ units: 1, ac: 'Split', slot: 'Today, 4-6 PM', note: '', extra: { items: [], status: 'none' }, discount: 0, pay: { method: 'cod', status: 'unpaid' }, techId: null, vendorId: null, trip: null, rating: null, deposited: false, createdAt: ago(60), verified: true, otp: String(1000 + Math.floor(Math.random() * 9000)), tried: { vendors: [], techs: [] } }, o);
       j.cust = { id: c.id, name: c.name, phone: c.phone, area: c.area, addr: c.addr, x: c.x, y: c.y };
+      if (!AC.config.TECH_CASH && j.pay.method === 'cod') j.pay = Object.assign({}, j.pay, { method: 'bkash' });
       j.price = s.price * j.units; j.svcName = s.name; return j;
     };
     const L = (k, m, by, note) => ({ k, at: ago(m), by, note: note || '' });
@@ -297,7 +298,7 @@
         const id = 'J-' + (s.seq.job++);
         const j = {
           id, cust: { id: c.id, name: c.name, phone: d.phone || c.phone, area: d.area || c.area, addr: d.addr || c.addr, x: c.x, y: c.y }, svc: d.svc, svcName: sv.name, units: d.units || 1, ac: d.ac || 'Split', slot: d.slot, note: d.note || '',
-          price: sv.price * (d.units || 1), discount: d.discount || 0, extra: { items: [], status: 'none' }, pay: { method: d.method || 'cod', status: 'unpaid' }, status: 'requested', techId: null, vendorId: null, trip: null, rating: null, deposited: false,
+          price: sv.price * (d.units || 1), discount: d.discount || 0, extra: { items: [], status: 'none' }, pay: { method: AC.config.TECH_CASH ? (d.method || 'cod') : (d.method && d.method !== 'cod' ? d.method : 'bkash'), status: 'unpaid' }, status: 'requested', techId: null, vendorId: null, trip: null, rating: null, deposited: false,
           createdAt: Date.now(), tl: [], linkedOrder: d.linkedOrder || null, verified: !!d.verified, otp: String(1000 + Math.floor(Math.random() * 9000)), tried: { vendors: [], techs: [] }
         };
         /* Warranty claim: repair labour is free. Parts still go through the normal extra work approval. */

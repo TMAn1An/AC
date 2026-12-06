@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Project: NEW, an AC service, AC sales, bag and local cosmetics platform for Bangladesh. Read `README.md` first, then `docs/DESIGN_SPRINT.md` (decisions) and `docs/ARCHITECTURE.md` (production plan).
+Project: NEW, an AC service, AC sales, bag and local cosmetics platform for Bangladesh. **Start with `docs/PROJECT_STATUS.md`**: the latest scope, client decisions, price and open questions (Dec 2026). It overrides older notes below where they disagree. Then read `README.md`, `docs/DESIGN_SPRINT.md` (decisions) and `docs/ARCHITECTURE.md` (production plan).
 
 ## Current state
 
@@ -8,13 +8,13 @@ Phase 0 is done: a clickable design prototype in `prototype/` (plain HTML, CSS, 
 
 ## Non-negotiable product decisions (from the client)
 
-- Five apps, Android first: customer, technician, vendor, admin (mobile), admin web. Flutter for all. iOS later from the same code. See `docs/PRODUCTION_PLAN.md`.
+- Superseded (Dec 2026): four products, not five. Customer app and Partner app (vendor + technician in one app) for Android and iPhone, customer website, admin dashboard. No admin mobile app. See `docs/PROJECT_STATUS.md`. Earlier note: Five apps, Android first: customer, technician, vendor, admin (mobile), admin web. Flutter for all. iOS later from the same code. See `docs/PRODUCTION_PLAN.md`.
 - Multi-vendor marketplace (client confirmed). Vendors sell their own products in the customer app (AC, bags, local cosmetics) and some also do field service in areas without a NEW technician. Seller-only vendors (V4 to V6 in the prototype) never get jobs. Each vendor sees and edits only its own products. The customer app shows every live product with "Sold by". A new vendor product is hidden until admin approves it. Admin sees every product with the vendor name, can approve, decline or remove any product. A vendor cannot delete: it can only mark a product unavailable (customers see "Unavailable" and cannot buy it). NEW earns a commission on every vendor sale (`AC.config.GOODS_COMMISSION`, 8 percent), shown in admin Earnings and in the vendor's own earnings. Store actions: `addProduct`, `editProduct`, `setAvailable`, `approveProduct`, `rejectProduct`, `removeProduct`, `restoreProduct`, query `S.sales(vendorId)`.
 - Vendor name: a vendor can change its own name once (`AC.config.VENDOR_NAME_CHANGES`). After that it sends a request with a reason and admin approves or declines (`renameVendor`, `requestRename`, `decideRename`).
 - One lead technician per job. `assign` only works while a job is requested, forwarded or assigned, and never to a technician already on the crew. A technician who declined can be assigned again. For more hands the lead, admin or vendor sets helpers needed and invites helpers (sub-technicians) from the same employer: `setHelpers`, `inviteHelper`, `helperRespond`, `removeHelper`. A helper joins by accepting, sees the job read only, and the job shows "Needs helper" until the crew is complete. The customer sees the helpers.
 - Customers get an in-app toast for every notification as it arrives (technician steps, decline or timeout with reassignment, order steps).
 - Job routing: customer request goes to admin. Admin assigns a NEW technician if one is near. Otherwise admin forwards to a vendor, and the vendor assigns their own technician. Vendor details (name, address, phone) live in the admin panel. Vendors use their own Vendor app (scoped to their jobs, team and earnings).
-- Tracking: the technician location moves live on a map while on the way. Vendors have a fixed location. No Google APIs. Use OpenStreetMap with flutter_map.
+- Superseded (Dec 2026): no live tracking. Customers see status steps only; technicians open directions in the phone map app. Earlier note: Tracking: the technician location moves live on a map while on the way. Vendors have a fixed location. No Google APIs. Use OpenStreetMap with flutter_map.
 - Customer app is an e-commerce app, not Daraz. Three sections: AC (sale plus service), bags, local cosmetics.
 - Services: AC Repair 1000, AC Cooling Problem 1000, others are placeholders. Extra work found on site must be approved by the customer or admin before it starts. Work outside the order is not covered by the company.
 - Discounts: first purchase discount, installation discount when buying an AC, 1 year repair warranty with installation.
@@ -35,7 +35,7 @@ Phase 0 is done: a clickable design prototype in `prototype/` (plain HTML, CSS, 
 - Technician identity: NID photos, live NID check and live selfie. The onboarder (admin or vendor) is responsible. A vendor sees only its own technicians. Admin sees all.
 - Staff roles with custom permissions in the admin web app.
 - Unread counts on every section, read and unread items, and a personal history stored on the device only.
-- Technician wallet: cash to deposit and incentive. A deposit zeroes the cash only when accepted. Withdrawals open when cash is zero.
+- Superseded (Dec 2026): technicians never collect cash (`AC.config.TECH_CASH = false`); the wallet holds incentive only. Earlier note: Technician wallet: cash to deposit and incentive. A deposit zeroes the cash only when accepted. Withdrawals open when cash is zero.
 
 ## Design rules
 

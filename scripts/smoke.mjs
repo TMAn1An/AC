@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 const PORT = 8099;
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', 'prototype'], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 800));
-const pages = ['index.html', 'plan.html', 'costs.html', 'customer/index.html', 'technician/index.html', 'vendor/index.html', 'admin-app/index.html', 'admin/index.html'];
+const pages = ['index.html', 'plan.html', 'costs.html', 'customer/index.html', 'technician/index.html', 'vendor/index.html', 'partner/index.html', 'admin/index.html'];
 const browser = await chromium.launch();
 let failed = false;
 for (const p of pages) {
@@ -23,7 +23,7 @@ for (const p of pages) {
 const page = await browser.newPage();
 await page.goto(`http://localhost:${PORT}/index.html`);
 const result = await page.evaluate(async () => {
-  const S = AC.store; S.act.reset();
+  const S = AC.store; AC.config.TECH_CASH = true; S.act.reset();
   const id = S.act.createJob({ cust: 'C1', svc: 'ac-repair', slot: 'Today, 4-6 PM', method: 'cod', discount: 100 });
   S.act.assign(id, 'T1', 'Admin'); S.act.respond(id, true); S.act.startTrip(id); S.act.arrive(id); S.act.startWork(id);
   S.act.proposeExtra(id, [AC.parts[0]]); S.act.resolveExtra(id, true, 'Customer'); S.act.complete(id, true, S.job(id).otp);
@@ -32,6 +32,16 @@ const result = await page.evaluate(async () => {
 const ok = result.status === 'completed' && result.total === 1550 && result.paid === 'paid';
 console.log(ok ? 'ok  ' : 'FAIL', 'workflow', JSON.stringify(result));
 if (!ok) failed = true;
+// Technician cash off (client decision): service bookings default to online payment and no cash reaches a technician wallet.
+const nocash = await page.evaluate(() => {
+  const S = AC.store; AC.config.TECH_CASH = false; S.act.reset();
+  const id = S.act.createJob({ cust: 'C1', svc: 'ac-repair', slot: 'x', method: 'cod', verified: true });
+  S.act.assign(id, 'T1', 'Admin'); S.act.respond(id, true); S.act.startTrip(id); S.act.arrive(id); S.act.startWork(id); S.act.complete(id, true, S.job(id).otp);
+  return { method: S.job(id).pay.method, cash: S.wallet('T1').cash, svcOpts: AC.svcPayMethods().map(m => m.id).join(','), owner: !!AC.techs.find(t => t.vendor === 'V1' && t.owner) };
+});
+const nok = nocash.method === 'bkash' && nocash.cash === 0 && !/cod/.test(nocash.svcOpts) && nocash.owner;
+console.log(nok ? 'ok  ' : 'FAIL', 'no technician cash, vendor owner works as technician', JSON.stringify(nocash));
+if (!nok) failed = true;
 // Notification routing: who hears about an acceptance.
 const routing = await page.evaluate(() => {
   const S = AC.store; S.act.reset();
@@ -45,7 +55,7 @@ console.log(rok ? 'ok  ' : 'FAIL', 'notification routing', JSON.stringify(routin
 if (!rok) failed = true;
 // Rules added after client review: timeouts, completion code, override, extra work, wallet, KYC, unread.
 const r2 = await page.evaluate(async () => {
-  const S = AC.store, out = {}; S.act.reset(); const mkJob = () => S.act.createJob({ cust: 'C1', svc: 'ac-repair', slot: 'x', method: 'cod', verified: true });
+  const S = AC.store, out = {}; AC.config.TECH_CASH = true; S.act.reset(); const mkJob = () => S.act.createJob({ cust: 'C1', svc: 'ac-repair', slot: 'x', method: 'cod', verified: true });
   const a = mkJob(); S.act.assign(a, 'T1', 'Admin'); AC.config.OFFER_SECONDS = 0; await new Promise(r => setTimeout(r, 30)); S.act.expire(); AC.config.OFFER_SECONDS = 60;
   let j = S.job(a);
   out.timeout = j.status === 'requested' && j.tried.techs.includes('T1') && S.get().notifs.some(n => n.job === a && n.kind === 'timeout' && n.aud === 'admin');
@@ -79,7 +89,7 @@ const r2 = await page.evaluate(async () => {
   const nChat = S.chatMsgs('J:' + jc).length; S.act.jobChat(jc, 'customer', 'after the job');
   out.chatClosedAfter = S.chatMsgs('J:' + jc).length === nChat;
   // dispatch help: assistant answers, unknown text gets one retry then a human agent, agent replies, resolve returns to the assistant
-  S.act.dispatchSend('T2', 'How do I deposit my cash?'); out.botAnswers = S.chatMsgs('D:T2').some(m => m.from === 'bot' && /Deposit cash/.test(m.text)) && S.dispatchOf('T2').mode === 'bot';
+  S.act.dispatchSend('T2', 'How do I deposit my cash?'); out.botAnswers = S.chatMsgs('D:T2').some(m => m.from === 'bot' && /pay in the NEW app|Deposit cash/.test(m.text)) && S.dispatchOf('T2').mode === 'bot';
   S.act.dispatchSend('T2', 'zzz qqq'); S.act.dispatchSend('T2', 'xyz plm'); out.botHandsOff = S.dispatchOf('T2').mode === 'waiting' && S.chatUnread('admin').includes('D:T2');
   S.act.dispatchAgent('T2', 'Hi, how can I help?', 'Joy Das'); out.agentJoins = S.dispatchOf('T2').mode === 'agent' && S.chatMsgs('D:T2').slice(-1)[0].from === 'agent' && S.chatUnread('tech:T2').includes('D:T2');
   S.act.dispatchResolve('T2', 'Joy Das'); out.resolved = S.dispatchOf('T2').mode === 'bot';

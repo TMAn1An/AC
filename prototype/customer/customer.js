@@ -89,9 +89,9 @@
       <label class="lab">Address</label><div class="field"><input class="input" id="f-addr" data-b="addr" value="${esc(b.addr)}" autocomplete="off"></div>
       <div class="field" style="margin-top:10px"><label for="f-phone">Phone number</label><input class="input" id="f-phone" data-b="phone" value="${esc(b.phone)}" inputmode="tel"></div>
       <div class="field" style="margin-top:10px"><label for="f-note">What is the problem? (optional)</label><textarea class="textarea" id="f-note" data-b="note" placeholder="Example: Water drips from the indoor unit">${esc(b.note)}</textarea></div>
-      <label class="lab">Pay after the service with</label><div class="col" style="gap:8px">${AC.payMethods.map(m => `<button class="opt ${b.method === m.id ? 'on' : ''}" data-a="bpm" data-v="${m.id}"><span class="rd"></span><span class="grow"><b>${m.name}</b><small>${m.note}</small></span>${AC.payMark(m.id)}</button>`).join('')}</div>
+      <label class="lab">${AC.config.TECH_CASH ? 'Pay after the service with' : 'Pay NEW online after the service'}</label><div class="col" style="gap:8px">${AC.svcPayMethods().map(m => `<button class="opt ${b.method === m.id ? 'on' : ''}" data-a="bpm" data-v="${m.id}"><span class="rd"></span><span class="grow"><b>${m.name}</b><small>${m.note}</small></span>${AC.payMark(m.id)}</button>`).join('')}</div>
       <div class="cardx sum" style="margin-top:20px"><div><span>${s.name} x ${b.units}</span><span>${money(price)}</span></div><div class="sv"><span>Confirmation call discount</span><span>-${money(100)}</span></div><div class="tot"><span>Estimated total</span><span>${money(total)}</span></div></div>
-      <div class="note warn" style="margin-top:12px">${icon('info', 18)}<span>Our support team calls you to confirm. If the technician finds extra work, you approve the cost before anything starts.</span></div>
+      <div class="note warn" style="margin-top:12px">${icon('info', 18)}<span>Our support team calls you to confirm. If the technician finds extra work, you approve the cost before anything starts.${AC.config.TECH_CASH ? '' : ' The technician never takes cash: you pay NEW in the app.'}</span></div>
     </div>`;
   }
 
@@ -417,7 +417,7 @@
     },
     order(el) { const s = { s: 'order', p: { id: el.dataset.v } }; if (el.dataset.replace) ui.stack = [s]; else ui.stack.push(s); render(); S.act.markSeen('cust:' + ME, 'o:' + el.dataset.v); },
     ot(el) { ui.ot = el.dataset.v; render(); },
-    book(el) { const s = AC.svcById[el.dataset.v]; ui.book = { svc: s.id, units: 1, ac: 'Split', slot: AC.slots[1], addr: me.addr, phone: me.phone, note: '', method: 'cod' }; push('book'); },
+    book(el) { const s = AC.svcById[el.dataset.v]; ui.book = { svc: s.id, units: 1, ac: 'Split', slot: AC.slots[1], addr: me.addr, phone: me.phone, note: '', method: AC.config.TECH_CASH ? 'cod' : 'bkash' }; push('book'); },
     bac(el) { ui.book.ac = el.dataset.v; render(); }, bslot(el) { ui.book.slot = el.dataset.v; render(); }, bpm(el) { ui.book.method = el.dataset.v; render(); },
     bunits(el) { ui.book.units = Math.max(1, Math.min(4, ui.book.units + +el.dataset.v)); render(); },
     confirm() { requireOtp(ui.book.phone, () => A.doConfirm()); },
